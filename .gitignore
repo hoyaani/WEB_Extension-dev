@@ -1,0 +1,196 @@
+# Minimal browser extension .gitignore
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Build output / bundles
+dist/
+build/
+out/
+release/
+
+# Node
+node_modules/
+
+# Sensitive / env
+.env
+.env.local
+
+# Extension-specific artifacts
+*.pem         # private key used to sign extensions (e.g. extension.pem)
+*.crx
+*.zip
+*.xpi
+*.signed.*
+*.key
+
+# Misc
+coverage/
+.cache/
+
+# Node + bundler (webpack/rollup/parcel/esbuild) for browser extension
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+.pnpm-store/
+
+# Build output
+dist/
+build/
+lib/
+esm/
+cjs/
+out/
+.temp/
+.tmp/
+.nyc_output/
+
+# Bundler caches
+.cache/
+.cache-loader/
+.parcel-cache/
+.esbuild/
+.vite/
+.rollup.cache/
+webpack-stats.json
+
+# TypeScript build info
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Source maps (if you don't want to commit them)
+*.map
+
+# Testing / coverage
+coverage/
+jest/
+playwright-report/
+
+# Secrets / signing artifacts
+*.pem
+*.key
+*.crx
+*.zip
+*.xpi
+.env
+.env.*.local
+
+# Misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+
+# TypeScript browser extension .gitignore
+# General
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / package manager
+node_modules/
+.pnpm-store/
+package-lock.json
+yarn.lock
+
+# Build / output
+dist/
+build/
+lib/
+out/
+types/
+*.d.ts
+
+# TypeScript incremental cache
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Compiled artifacts and caches
+.cache/
+.esbuild/
+.vite/
+.parcel-cache/
+.rollup.cache/
+
+# Map and coverage
+*.map
+coverage/
+
+# Signing / packaged files
+*.pem
+*.key
+*.crx
+*.zip
+*.xpi
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# web-ext / browser extension artifacts (Mozilla web-ext, Chrome packaging, CI artifacts)
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Build / packaging outputs
+dist/
+build/
+web-ext-artifacts/
+web-ext-artifacts-*/
+*.zip
+*.crx
+*.xpi
+*.signed.*
+*.pem
+*.key
+_signed/
+_tmp/
+_temp/
+*.tgz
+
+# CI / temporary
+tmp/
+_tmp/
+cache/
+.cache/
+
+# Logs & misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+
+# IDE / language caches
+*.log
+*.swp
