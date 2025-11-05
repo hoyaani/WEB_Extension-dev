@@ -1,0 +1,370 @@
+/*---------------------------------------------------------------------------*/
+/* 響應式github theme - 核心修改區域 */
+
+.markdown-body {
+  overflow: auto;
+
+  /* 移除固定寬度,改用響應式寬度 */
+  min-width: 320px;        /* 最小寬度防止移動設備內容過度壓縮 */
+  max-width: 90%;          /* 使用百分比寬度,自動適應瀏覽器尺寸 */
+  width: 100%;             /* 確保容器寬度填滿可用空間 */
+
+  padding: 32px;
+  margin: 20px auto !important;  /* 保持水平置中 */
+
+  /* 防止內容溢出 */
+  box-sizing: border-box;
+}
+
+/* 平板設備優化(768px - 1024px) */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .markdown-body {
+    max-width: 85%;
+    padding: 24px;
+  }
+}
+
+/* 桌面設備優化(>1024px) */
+@media screen and (min-width: 1025px) {
+  .markdown-body {
+    max-width: 830px;      /* 大螢幕恢復原始最大寬度 */
+    padding: 32px;
+  }
+}
+
+/* 小螢幕設備優化(<768px) */
+@media screen and (max-width: 767px) {
+  .markdown-body {
+    max-width: 100%;       /* 小螢幕使用全寬 */
+    padding: 16px;         /* 減少內邊距節省空間 */
+    margin: 10px auto !important;
+  }
+}
+
+/*---------------------------------------------------------------------------*/
+/* 圖片響應式處理 */
+
+.markdown-body img {
+  background-color: transparent;
+  max-width: 100%;         /* 圖片自動縮放 */
+  height: auto;            /* 保持長寬比 */
+  display: block;
+}
+
+/*---------------------------------------------------------------------------*/
+/* 表格響應式處理 */
+
+.markdown-body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;        /* 寬表格可橫向滾動 */
+  -webkit-overflow-scrolling: touch; /* iOS平滑滾動 */
+}
+
+/*---------------------------------------------------------------------------*/
+/* 代碼塊響應式處理 + 自動換行 */
+
+.markdown-body pre {
+  overflow-x: auto;        /* 長代碼可橫向滾動(備用) */
+  max-width: 100%;
+  overflow-wrap: break-word; /* 現代瀏覽器強制斷行 */
+}
+
+.markdown-body pre code {
+  display: block;
+  /* 關鍵修改: 啟用自動換行 */
+  white-space: pre-wrap !important;   /* 保留空格並自動換行 */
+  word-wrap: break-word !important;   /* 長單詞強制斷行 */
+  overflow-wrap: break-word !important; /* 現代標準屬性 */
+  word-break: break-all;               /* 在任意字符間斷行 */
+}
+
+/* 行內代碼也支援換行 */
+.markdown-body code {
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+/*---------------------------------------------------------------------------*/
+/* 引用塊自動換行處理 */
+
+.markdown-body blockquote {
+  white-space: pre-wrap;     /* 支援換行 */
+  word-wrap: break-word;     /* 長單詞強制斷行 */
+  overflow-wrap: break-word;
+  overflow: hidden;          /* 防止內容溢出 */
+}
+
+.markdown-body blockquote p {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/*---------------------------------------------------------------------------*/
+/* 以下為原始CSS內容,保持不變 */
+
+.markdown-body #_html>*:first-child {
+  margin-top: 0 !important;
+}
+.markdown-body #_html>*:last-child {
+  margin-bottom: 0 !important;
+}
+
+/*---------------------------------------------------------------------------*/
+/*toc*/
+
+/*github*/
+._theme-github #_toc {
+  background-color: var(--color-canvas-default);
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+._theme-github #_toc a {
+  background-color: transparent;
+  color: #0969da;
+  text-decoration: none;
+}
+._theme-github #_toc a:hover {
+  text-decoration: underline;
+}
+
+/*github-dark*/
+._theme-github-dark #_toc {
+  background-color: #0d1117;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+._theme-github-dark #_toc a {
+  background-color: transparent;
+  color: #58a6ff;
+  text-decoration: none;
+}
+._theme-github-dark #_toc a:hover {
+  text-decoration: underline;
+}
+
+/*---------------------------------------------------------------------------*/
+/*anchor link*/
+
+.markdown-theme .anchor {
+  border-bottom: 0;
+}
+
+._theme-almond .octicon,
+._theme-awsm .octicon,
+._theme-axist .octicon,
+._theme-kacit .octicon,
+._theme-mini .octicon,
+._theme-new .octicon,
+._theme-sakura .octicon,
+._theme-sakura-vader .octicon,
+._theme-semantic .octicon,
+._theme-simple .octicon,
+._theme-stylize .octicon,
+._theme-superstylin .octicon {
+  line-height: 1px;
+}
+._theme-splendor .anchor,
+._theme-splendor .octicon {
+  padding: 0 !important;
+  margin: 0 0 0 -10px !important;
+}
+._theme-splendor h3 .octicon,
+._theme-splendor h4 .octicon,
+._theme-splendor h5 .octicon,
+._theme-splendor h6 .octicon
+{
+  position: relative;
+  top: 4px;
+}
+._theme-no-class h1 .octicon,
+._theme-no-class h2 .octicon,
+._theme-no-class h3 .octicon {
+  position: relative;
+  top: -5px;
+}
+._theme-pico h1 .octicon,
+._theme-pico h2 .octicon {
+  position: relative;
+  top: 5px;
+}
+._theme-superstylin h1 .octicon {
+  position: relative;
+  top: -5px;
+}
+._theme-writ .octicon {
+  line-height: 0;
+}
+._theme-writ h2 .octicon {
+  position: relative;
+  top: 4px;
+}
+._theme-writ h3 .octicon {
+  position: relative;
+  top: 10px;
+}
+
+/*---------------------------------------------------------------------------*/
+/*task list checkboxes*/
+
+._theme-awsm input[type=checkbox],
+._theme-kacit input[type=checkbox],
+._theme-no-class input[type=checkbox],
+._theme-semantic input[type=checkbox],
+._theme-tacit input[type=checkbox],
+._theme-vanilla input[type=checkbox] {
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+._theme-bullframe input[type=checkbox],
+._theme-superstylin input[type=checkbox] {
+  position: relative;
+  top: 3px;
+}
+._theme-mini input[type=checkbox] {
+  position: relative;
+  top: 4px;
+}
+._theme-no-class input[type=checkbox] {
+  width: auto !important;
+}
+._theme-vanilla input[type=checkbox] {
+  appearance: auto !important;
+}
+
+/*---------------------------------------------------------------------------*/
+/*fix auto dark*/
+
+._theme-air,
+._theme-marx,
+._theme-modest,
+._theme-splendor,
+._theme-stylize,
+._theme-writ {
+  background-color: #fff;
+}
+
+._theme-semantic { color: #000; }
+._theme-semantic a { color: #0000ff; }
+._theme-semantic a:visited { color: #800080; }
+._theme-semantic a:active { color: #ff0000; }
+
+/*---------------------------------------------------------------------------*/
+/*mermaid*/
+._theme-mini code { line-height: normal; }
+._theme-tacit * { max-width: none; }
+._theme-kacit * { max-width: none; }
+
+/*---------------------------------------------------------------------------*/
+/*panzoom*/
+
+._theme-mini pre > code.mermaid { padding: 0; }
+._theme-superstylin pre > code.mermaid { background: none; padding: 0; margin: 0; border-radius: 0; }
+._theme-superstylin pre:has(> code.mermaid) { background: #f6f6f6; padding: 1rem; margin-bottom: 1.563rem; border-radius: 10px; }
+._theme-water pre > code.mermaid { padding: 0; background: none; border-radius: 0; }
+._theme-water pre:has(> code.mermaid) { padding: 10px; background: #efefef; border-radius: 6px; }
+._theme-water-dark pre > code.mermaid { padding: 0; background: none; border-radius: 0; }
+._theme-water-dark pre:has(> code.mermaid) { padding: 10px; background: #161f27; border-radius: 6px; }
+@media (prefers-color-scheme: dark) {
+  ._theme-superstylin pre:has(> code.mermaid) { background: #595859; }
+}
+
+/*---------------------------------------------------------------------------*/
+/*theme fixes*/
+
+@media (prefers-color-scheme: dark) {
+  ._theme-no-class pre {
+    background: #303030;
+  }
+  ._theme-no-class tbody tr:nth-of-type(odd) {
+    background-color: #303030;
+  }
+}
+
+._theme-github {
+  background-color: #fff;
+}
+._theme-github > pre {
+  color: #000;
+}
+._theme-github .markdown-body {
+  border: 1px solid #e1e4e8;
+}
+
+._theme-github-dark {
+  background-color: #0d1117;
+}
+._theme-github-dark > pre {
+  color: #fff;
+}
+._theme-github-dark a {
+  color: #4493f8 !important;
+}
+._theme-github-dark .markdown-body {
+  border: 1px solid #30363d;
+}
+
+._theme-air img {
+  border-radius: 0;
+  width: auto;
+  height: auto;
+}
+
+._theme-axist ul li p {
+  display: inline-block;
+}
+._theme-axist pre::after {
+  content: none;
+}
+
+._theme-kacit pre code,
+._theme-tacit pre code {
+  display: block;
+}
+
+._theme-mini table {
+  overflow-x: clip !important;
+  max-height: none !important;
+}
+._theme-mini blockquote::before {
+  content: """;
+}
+._theme-mini [type=checkbox]:checked:before {
+  content: "✓";
+  top: -3px;
+}
+
+._theme-simple {
+  display: block;
+}
+
+._theme-style-sans *:not(pre) > code::before,
+._theme-style-sans *:not(pre) > code::after,
+._theme-style-serif *:not(pre) > code::before,
+._theme-style-serif *:not(pre) > code::after {
+  content: '';
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+._theme-superstylin ul ul,
+._theme-superstylin ol ol {
+  padding-left: 40px;
+}
+._theme-superstylin ul li p,
+._theme-superstylin ol li p {
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+._theme-vanilla pre {
+  margin-bottom: 10px;
+}
